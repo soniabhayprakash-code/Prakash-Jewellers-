@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prakash Jewellers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">PRAKASH JEWELLERS</a>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+                <li><a href="#" onclick="navigateTo('shop')">Shop</a></li>
+                <li><a href="#" onclick="navigateTo('about')">About</a></li>
+                <li><a href="#" onclick="navigateTo('contact')">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search Jewellery...">
+                    <button id="SearchBtn" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+                </div>
+                <button class="nav-icon" onclick="togglewishlist()" style="position: relative;" title="wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count" id="wishlistCount">0</span>
+                </button>
+                <button class="icon-btn" onclick="toggleCart()" title="Shopping Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="hamburger" onclick="toggleMenu()" title="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HOME PAGE ===== -->
+    <div id="home-page" class="page active">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Timeless Elegance Redefined</h1>
+                <p>Discover our exquisite collection of premium jewellery crafted with passion and perfection</p>
+                <button class="btn" onclick="navigateTo('shop')">SHOP NOW</button>
+            </div>
+        </section>
+
+        <!-- Featured Collections -->
+         <section class="collections">
+            <h2 class="section-title">Featured Collections</h2>
+            <p class="section-subtitle">Explore our exclusive jewelry collections</p>
+            <div class="collection-grid">
+                <div class="collection-card fade-in" style="animation-delay: 0.1s;">
+                    <img src="https://www.shyle.in/cdn/shop/files/Adya-Petal-Motif-Ghughri-Gold-Plated-Ring-2-scaled.jpg?v=1732713301&width=2048" alt="collection" class="collection-image">
+                    <div class="collection-info">
+                        <div class="collection-name">Rings</div>
+                        <div class="collection-count">125 products</div>
+                    </div>
+                </div>
+                <div class="collection-card fade-in" style="animation-delay: 0.2s;">
+                    <img src="https://rubans.in/cdn/shop/files/rubans-22k-gold-plated-multi-strand-necklace-set-with-leaf-motifs-and-matching-drop-earrings-for-womens-girls-necklaces-necklace-sets-chains-mangalsutra-1151182527.jpg?v=1755711149&width=610" alt="collection" class="collection-image">
+                    <div class="collection-info">
+                        <div class="collection-name">Necklaces</div>
+                        <div class="collection-count">98 products</div>
+                    </div>
+                </div>
+                <div class="collection-card fade-in" style="animation-delay: 0.3s;">
+                    <img src="https://img.perniaspopupshop.com/catalog/product/k/a/KAIC072310_2.jpg?impolicy=zoomimage" alt="collection" class="collection-image">
+                    <div class="collection-info">
+                        <div class="collection-name">Earrings</div>
+                        <div class="collection-count">87 products</div>
+                    </div>
+                </div>
+                <div class="collection-card fade-in" style="animation-delay: 0.4s;">
+                    <img src="https://images.jdmagicbox.com/quickquotes/images_main/-hhklknxc.jpg" alt="collection" class="collection-image">
+                    <div class="collection-info">
+                        <div class="collection-name">Bridal Sets</div>
+                        <div class="collection-count">45 products</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Products -->
+        <section class="products-section">
+            <div class="container">
+                <h2 class="section-title">Trending Now</h2>
+                <div class="products-grid" id="trending-products">
+                </div>
+            </div>
+        </section>
+
+        <!-- Offers Banner -->
+        <div class="container">
+            <div class="offers-banner">
+                <h2>Special Offer</h2>
+                <p>Get up to 30% off on selected jewellery items</p>
+                <button class="btn" onclick="navigateTo('shop')">VIEW OFFERS</button>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <section class="testimonials-section">
+            <div class="container">
+                <h2 class="section-title" style="color: var(--light-text);">Customer Love</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">"The quality and craftsmanship of their jewellery is absolutely exceptional. I am extremely satisfied with my purchase."</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RS</div>
+                            <div class="author-info">
+                                <div class="author-name">Radhika Singh</div>
+                                <div class="author-title">Verified Buyer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">"Prakash Jewellers exceeded my expectations. The design is unique and the gold quality is superior. Highly recommended."</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AK</div>
+                            <div class="author-info">
+                                <div class="author-name">Arun Kumar</div>
+                                <div class="author-title">Verified Buyer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">"Outstanding service and beautiful pieces. I have already recommended them to all my friends and family."</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">PM</div>
+                            <div class="author-info">
+                                <div class="author-name">Priya Mehta</div>
+                                <div class="author-title">Verified Buyer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter-section">
+            <div class="newsletter-content">
+                <h2>Join Our Newsletter</h2>
+                <p>Subscribe to get exclusive offers and latest collections</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button class="btn">SUBSCRIBE</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== SHOP PAGE ===== -->
+    <div id="shop-page" class="page">
+        <h1 class="page-title">Our Shop</h1>
+        <div class="container shop-container">
+            <aside class="sidebar">
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <div class="filter-option">
+                        <input type="checkbox" id="cat-necklace" checked>
+                        <label for="cat-necklace">Necklaces</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="cat-ring" checked>
+                        <label for="cat-ring">Rings</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="cat-earring" checked>
+                        <label for="cat-earring">Earrings</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="cat-bangle" checked>
+                        <label for="cat-bangle">Bangles</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <div class="filter-option">
+                        <input type="checkbox" id="price-low" checked>
+                        <label for="price-low">Under Rs 10,000</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="price-mid" checked>
+                        <label for="price-mid">Rs 10,000 - 50,000</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="price-high" checked>
+                        <label for="price-high">Above Rs 50,000</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Sort By</h4>
+                    <div class="filter-option">
+                        <input type="radio" name="sort" id="sort-popular" checked>
+                        <label for="sort-popular">Most Popular</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="radio" name="sort" id="sort-new">
+                        <label for="sort-new">Newest</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="radio" name="sort" id="sort-price-low">
+                        <label for="sort-price-low">Price: Low to High</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="radio" name="sort" id="sort-price-high">
+                        <label for="sort-price-high">Price: High to Low</label>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="products-section" style="padding: 0; background: none;">
+                <div class="products-grid" id="shop-products">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PRODUCT DETAILS PAGE ===== -->
+    <div id="product-details-page" class="page">
+        <div class="container" id="product-detail-content"></div>
+    </div>
+
+    <!-- ===== ABOUT PAGE ===== -->
+    <div id="about-page" class="page">
+        <section style="padding: 3rem 2rem; max-width: 1400px; margin: 0 auto;">
+            <h2 class="section-title" style="margin-bottom: 3rem;">About PRAKASH JEWELLERS</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 4rem;">
+                <img src="https://www.creativefabrica.com/wp-content/uploads/2018/11/Crown-Logo-by-Acongraphic-34.jpg" alt="PRAKASH JEWELLERS crown logo" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <div>
+                    <h3 style="font-family: var(--font-secondary); font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--text-dark);">Our Story</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem; line-height: 1.8;">
+                        Founded in 2000, PRAKASH JEWELLERS has been a beacon of elegance and excellence in the world of fine jewelry. Our name, which means "light" in Sanskrit, reflects our commitment to bringing brilliance and radiance to every customer's life.
+                    </p>
+                    <p style="color: var(--text-light); margin-bottom: 1rem; line-height: 1.8;">
+                        With over 25 years of experience, we have crafted thousands of beautiful pieces that mark special moments in our customers' lives. From engagement rings to wedding sets, from delicate necklaces to statement earrings, each piece is a testament to our dedication to quality.
+                    </p>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 4rem;">
+                <div style="background-color: var(--light-bg); padding: 2rem; border-radius: 8px; text-align: center; border: 1px solid var(--border-color);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">💎</div>
+                    <h4 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-dark);">Premium Quality</h4>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">Every piece is crafted with premium materials and passed through rigorous quality checks.</p>
+                </div>
+                <div style="background-color: var(--light-bg); padding: 2rem; border-radius: 8px; text-align: center; border: 1px solid var(--border-color);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎨</div>
+                    <h4 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-dark);">Expert Craftsmanship</h4>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">Our master craftsmen bring decades of experience and artistic vision to every creation.</p>
+                </div>
+                <div style="background-color: var(--light-bg); padding: 2rem; border-radius: 8px; text-align: center; border: 1px solid var(--border-color);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">💝</div>
+                    <h4 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-dark);">Customer Trust</h4>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">Your satisfaction is our priority. We provide lifetime support and authentic certifications.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- ===== CONTACT PAGE ===== -->
+    <div id="contact-page" class="page">
+        <h1 class="page-title">Get In Touch</h1>
+        <div class="container contact-container">
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h2>Send us a Message</h2>
+                    <form id="contact-form" onsubmit="submitContactForm(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn submit-btn">SEND MESSAGE</button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <div class="info-box">
+                        <h3>Visit Our Store</h3>
+                        <p>Imiliya (Hamirpur), Uttar Pradesh 210506, India</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>Contact Information</h3>
+                        <p>Phone: +91 9580139873<br>Email: info@prakashjewellers.com<br>Hours: 10 AM - 8 PM (Mon-Sun)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1813.8906909304262!2d79.90775846047018!3d25.659147426927653!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399d3d30842082f1%3A0x126f396eb35d3f4b!2sMW55%2BGCV%2C%20Imiliya%2C%20Uttar%20Pradesh%20210506!5e0!3m2!1sen!2sin!4v1776366156854!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CART MODAL ===== -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items-container">
+                    <div class="cart-empty">Your cart is empty</div>
+                </div>
+                <div class="cart-summary" id="cart-summary" style="display: none;">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">Rs 0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="shipping">Rs 0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total">Rs 0</span>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">PROCEED TO CHECKOUT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PRAKASH JEWELLERS</h3>
+                    <p style="font-size: 13px; color: rgba(255, 255, 255, 0.8);">Crafting timeless elegance with passion and perfection since 2000.</p>
+                    <div class="social-icons">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+                        <li><a href="#" onclick="navigateTo('shop')">Shop</a></li>
+                        <li><a href="#" onclick="navigateTo('about')">About Us</a></li>
+                        <li><a href="#" onclick="navigateTo('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#">Necklaces</a></li>
+                        <li><a href="#">Rings</a></li>
+                        <li><a href="#">Earrings</a></li>
+                        <li><a href="#">Bangles</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright 2026 Prakash Jewellers. All rights reserved. | Designed with elegance</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
